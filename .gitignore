@@ -1,0 +1,101 @@
+# TrowelTrace .gitignore
+# last updated by me, probably 2am, probably stressed
+# Keanu keep asking why builds break on his machine — THIS IS WHY KEANU
+
+# -------------------------------------------------------
+# node stuff. obvious. don't commit this or so help me
+# -------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+# actually wait do we want package-lock? ask Fatima. CR-2291 still open
+
+# -------------------------------------------------------
+# build output
+# -------------------------------------------------------
+dist/
+build/
+.next/
+out/
+.nuxt/
+
+# -------------------------------------------------------
+# environment / secrets
+# DO NOT COMMIT .env I WILL FIND YOU
+# -------------------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+*.pem
+*.key
+secrets.json
+config/local.js
+# srsly Dmitri, stop hardcoding the stripe key in config.js, pas cool du tout
+
+# -------------------------------------------------------
+# the cursed scratch folder
+# 不要问我为什么这个文件夹叫这个名字
+# just... don't look in there
+# -------------------------------------------------------
+tmp/definitely_not_looted/
+tmp/
+scratch/
+*.scratch
+*.tmp
+.cache/
+
+# -------------------------------------------------------
+# OS garbage
+# -------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# -------------------------------------------------------
+# IDE / editor
+# -------------------------------------------------------
+.vscode/
+# actually keep .vscode/extensions.json maybe? JIRA-8827
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# -------------------------------------------------------
+# logs and runtime
+# -------------------------------------------------------
+logs/
+*.log
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# -------------------------------------------------------
+# test / coverage
+# -------------------------------------------------------
+coverage/
+.nyc_output/
+.jest-cache/
+
+# -------------------------------------------------------
+# misc / legacy — do not remove without asking me first
+# -------------------------------------------------------
+uploads/raw/
+exports/unverified/
+# TODO: the provenance_cache dir was supposed to be temp back in March — still here lol
+provenance_cache/
+*.bak
